@@ -1,37 +1,38 @@
 class Solution {
-    public static boolean subs(String s,int i,int j,int[][]dp){
-        if(i>=j) return true;
-        if(dp[i][j]!=-1) return dp[i][j]==1;
-        if(s.charAt(i)==s.charAt(j)){
-            boolean ans=subs(s,i+1,j-1,dp);
-            dp[i][j]=ans?1:0;
-            return ans;
-        }
-        dp[i][j]=0;
-        return false;
-    }
     public String longestPalindrome(String s) {
         int n=s.length();
 
-        int start=0;
         int max=0;
+        int idx=0;
 
-        int[][] dp=new int[n][n];
+        boolean[][] dp=new boolean[n][n];
 
         for(int i=0;i<n;i++){
-            Arrays.fill(dp[i],-1);
+            dp[i][i]=true;
+            max=1;
+            idx=i;
         }
 
-        for(int i=0;i<n;i++){
-            for(int j=i;j<n;j++){
-                if(subs(s,i,j,dp)){
-                    if(j-i+1>max){
-                        start=i;
+        for(int i=0;i<n-1;i++){
+            if(s.charAt(i)==s.charAt(i+1)){
+                dp[i][i+1]=true;
+                max=2;
+                idx=i;
+            }
+        }
+
+        for(int l=3;l<=n;l++){
+            for(int i=0;i<n-l+1;i++){
+                int j=i+l-1;
+                if(s.charAt(i)==s.charAt(j) && dp[i+1][j-1]){
+                    dp[i][j]=true;
+                    if((j-i+1)>max){
                         max=j-i+1;
+                        idx=i;
                     }
                 }
             }
         }
-        return s.substring(start,start+max);
+        return s.substring(idx,idx+max);
     }
 }
