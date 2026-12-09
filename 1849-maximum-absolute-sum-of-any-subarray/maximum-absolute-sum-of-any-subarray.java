@@ -17,8 +17,8 @@ class Solution {
             minend=Math.min(arr[i],minend+arr[i]);
             minsum=Math.min(minend,minsum);
 
-            res=Math.max(res,Math.max(Math.abs(maxsum),Math.abs(minsum)));
+            
         }
-        return res;
+        return Math.max(Math.abs(maxsum),Math.abs(minsum));
     }
 }
