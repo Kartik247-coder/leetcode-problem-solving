@@ -3,37 +3,29 @@ class Solution {
         int n=arr.length;
 
         int i=0,j=0;
-
         int sum=0;
-
-        int min=Integer.MAX_VALUE;
-
+        int ans=Integer.MAX_VALUE;
 
         while(j<n && sum<target){
             sum+=arr[j];
             j++;
         }
-
         j--;
+        
 
-        while(i<n && j<n){
+        while(j<n && i<n){
             int length=j-i+1;
-
-            if(sum>=target) min=Math.min(min,length);
-
+            if(sum>=target) ans=Math.min(ans,length);
             sum-=arr[i];
-
             i++;
             j++;
-
             while(j<n && sum<target){
                 sum+=arr[j];
                 j++;
             }
             j--;
         }
-
-        if(min==Integer.MAX_VALUE) return 0;
-        else return min;
+        if(ans==Integer.MAX_VALUE) return 0;
+        else return ans;
     }
 }
